@@ -3,6 +3,9 @@ using DomainLayer.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using Persistence.Data.DbContexts;
+using Persistence.Repositories;
+using Service;
+using Service.MappingProfiles;
 
 namespace Ecommerce.Web
 {
@@ -22,7 +25,8 @@ namespace Ecommerce.Web
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefautConnection"));
             });
             builder.Services.AddScoped<IDataSeeding,DataSeeding>();
-
+            builder.Services.AddScoped<IUnitOfWork,UnitOfWork>();
+            builder.Services.AddAutoMapper(p => p.AddProfile(new ProductProfile()));
 
             var app = builder.Build();
 
