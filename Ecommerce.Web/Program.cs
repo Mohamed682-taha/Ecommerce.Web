@@ -1,9 +1,4 @@
 
-using DomainLayer.Interfaces;
-using Microsoft.EntityFrameworkCore;
-using Persistence;
-using Persistence.Data.DbContexts;
-
 namespace Ecommerce.Web
 {
     public class Program
@@ -15,20 +10,11 @@ namespace Ecommerce.Web
             // Add services to the container.
 
             builder.Services.AddControllers();
+            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
-            builder.Services.AddDbContext<StoreDbContext>(options =>
-            {
-                options.UseSqlServer(builder.Configuration.GetConnectionString("DefautConnection"));
-            });
-            builder.Services.AddScoped<IDataSeeding,DataSeeding>();
-
 
             var app = builder.Build();
-
-            var Scope = app.Services.CreateScope();
-            var ServiceObject = Scope.ServiceProvider.GetRequiredService<IDataSeeding>();
-            ServiceObject.DataSeed();
 
             // Configure the HTTP request pipeline.
             if ( app.Environment.IsDevelopment() )
