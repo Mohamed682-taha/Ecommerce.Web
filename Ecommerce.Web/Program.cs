@@ -8,7 +8,7 @@ namespace Ecommerce.Web
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -28,7 +28,7 @@ namespace Ecommerce.Web
 
             var Scope = app.Services.CreateScope();
             var ServiceObject = Scope.ServiceProvider.GetRequiredService<IDataSeeding>();
-            ServiceObject.DataSeed();
+            await ServiceObject.DataSeedAsync();
 
             // Configure the HTTP request pipeline.
             if ( app.Environment.IsDevelopment() )
