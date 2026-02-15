@@ -6,6 +6,7 @@ using Persistence.Data.DbContexts;
 using Persistence.Repositories;
 using Service;
 using Service.MappingProfiles;
+using ServiceAbstraction;
 
 namespace Ecommerce.Web
 {
@@ -27,6 +28,7 @@ namespace Ecommerce.Web
             builder.Services.AddScoped<IDataSeeding,DataSeeding>();
             builder.Services.AddScoped<IUnitOfWork,UnitOfWork>();
             builder.Services.AddAutoMapper(p => p.AddProfile(new ProductProfile()));
+            builder.Services.AddScoped<IServiceManager,ServiceManager>();
 
             var app = builder.Build();
 
