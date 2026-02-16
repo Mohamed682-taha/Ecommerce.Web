@@ -1,0 +1,16 @@
+﻿using AutoMapper;
+using DomainLayer.Models;
+using Microsoft.Extensions.Configuration;
+using Shared.DataTransferObjects;
+
+namespace Service
+{
+    public class PictureResolver(IConfiguration _configuration) : IValueResolver<Product,ProductDto,string>
+    {
+        public string Resolve(Product source,ProductDto destination,string destMember,ResolutionContext context)
+        {
+            var url = $"{_configuration.GetSection("Urls")["BaseUrl"]}/{source.PictureUrl}";
+            return url;
+        }
+    }
+}

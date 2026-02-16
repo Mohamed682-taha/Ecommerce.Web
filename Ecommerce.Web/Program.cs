@@ -29,6 +29,7 @@ namespace Ecommerce.Web
             builder.Services.AddScoped<IUnitOfWork,UnitOfWork>();
             builder.Services.AddAutoMapper(p => p.AddProfile(new ProductProfile()));
             builder.Services.AddScoped<IServiceManager,ServiceManager>();
+            builder.Services.AddSingleton<PictureResolver>();
 
             var app = builder.Build();
 
@@ -44,8 +45,9 @@ namespace Ecommerce.Web
             }
 
             app.UseHttpsRedirection();
+            app.UseStaticFiles();
 
-            app.UseAuthorization();
+            //app.UseAuthorization();
 
 
             app.MapControllers();
