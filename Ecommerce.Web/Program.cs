@@ -3,12 +3,16 @@ using DomainLayer.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using Persistence.Data.DbContexts;
+using Persistence.Repositories;
+using Service;
+using Service.MappingProfiles;
+using ServiceAbstraction;
 
 namespace Ecommerce.Web
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -22,13 +26,16 @@ namespace Ecommerce.Web
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefautConnection"));
             });
             builder.Services.AddScoped<IDataSeeding,DataSeeding>();
-
+            builder.Services.AddScoped<IUnitOfWork,UnitOfWork>();
+            builder.Services.AddAutoMapper(p => p.AddProfile(new ProductProfile()));
+            builder.Services.AddScoped<IServiceManager,ServiceManager>();
+            builder.Services.AddSingleton<PictureResolver>();
 
             var app = builder.Build();
 
             var Scope = app.Services.CreateScope();
             var ServiceObject = Scope.ServiceProvider.GetRequiredService<IDataSeeding>();
-            ServiceObject.DataSeed();
+            await ServiceObject.DataSeedAsync();
 
             // Configure the HTTP request pipeline.
             if ( app.Environment.IsDevelopment() )
@@ -38,8 +45,9 @@ namespace Ecommerce.Web
             }
 
             app.UseHttpsRedirection();
+            app.UseStaticFiles();
 
-            app.UseAuthorization();
+            //app.UseAuthorization();
 
 
             app.MapControllers();
