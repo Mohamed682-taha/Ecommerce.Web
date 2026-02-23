@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DomainLayer.Interfaces;
 using DomainLayer.Models;
+using Service.Specifications;
 using ServiceAbstraction;
 using Shared.DataTransferObjects;
 
@@ -16,7 +17,8 @@ namespace Service
 
         public async Task<IEnumerable<ProductDto>> GetAllProductsAsync()
         {
-            var products = await _unitOfWork.GetRepository<Product,int>().GetAllAsync();
+            var spec = new ProductWithBrandAndTypeSpec();
+            var products = await _unitOfWork.GetRepository<Product,int>().GetAllAsync(spec);
             return _mapper.Map<IEnumerable<Product>,IEnumerable<ProductDto>>(products);
         }
 
@@ -28,7 +30,8 @@ namespace Service
 
         public async Task<ProductDto> GetProductByIdAsync(int Id)
         {
-            var product = await _unitOfWork.GetRepository<Product,int>().GetByIdAsync(Id);
+            var spec = new ProductWithBrandAndTypeSpec();
+            var product = await _unitOfWork.GetRepository<Product,int>().GetByIdAsync(spec);
             return _mapper.Map<Product,ProductDto>(product);
         }
     }
