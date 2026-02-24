@@ -6,13 +6,20 @@ namespace Service.Specifications
     class ProductWithBrandAndTypeSpec : BaseSpecifications<Product,int>
     {
         //For => get all products
-        public ProductWithBrandAndTypeSpec(int? brandId,int? typeId,ProductSortingOptions sortingOptions) : base(p =>
-            ( !brandId.HasValue || p.BrandId == brandId ) && ( !typeId.HasValue || p.TypeId == typeId ))
+        public ProductWithBrandAndTypeSpec(ProductQueryParams queryParams) : base(p =>
+            (
+                ( !queryParams.brandId.HasValue || p.BrandId == queryParams.brandId )
+                && ( !queryParams.typeId.HasValue || p.TypeId == queryParams.typeId )
+                && (
+                    string.IsNullOrWhiteSpace(queryParams.searchValue)
+                    || p.Name.ToLower().Contains(queryParams.searchValue!.ToLower())
+                )
+            ))
         {
             AddIncludes(p => p.ProductBrand);
             AddIncludes(p => p.ProductType);
 
-            switch ( sortingOptions )
+            switch ( queryParams.sortingOptions )
             {
                 case ProductSortingOptions.NameAsc:
                     AddOrderBy(p => p.Name);

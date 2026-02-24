@@ -6,7 +6,7 @@ namespace ServiceAbstraction
     public interface IProductService
     {
         //Get all products
-        Task<IEnumerable<ProductDto>> GetAllProductsAsync(int? brandId,int? typeId , ProductSortingOptions sortingOptions);
+        Task<IEnumerable<ProductDto>> GetAllProductsAsync(ProductQueryParams queryParams);
         //Get product by id
         Task<ProductDto> GetProductByIdAsync(int Id);
         //Get all brands
