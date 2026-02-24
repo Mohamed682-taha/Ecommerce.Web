@@ -15,9 +15,9 @@ namespace Service
             return _mapper.Map<IEnumerable<ProductBrand>,IEnumerable<BrandDto>>(brands);
         }
 
-        public async Task<IEnumerable<ProductDto>> GetAllProductsAsync()
+        public async Task<IEnumerable<ProductDto>> GetAllProductsAsync(int? brandId,int? typeId)
         {
-            var spec = new ProductWithBrandAndTypeSpec();
+            var spec = new ProductWithBrandAndTypeSpec(brandId,typeId);
             var products = await _unitOfWork.GetRepository<Product,int>().GetAllAsync(spec);
             return _mapper.Map<IEnumerable<Product>,IEnumerable<ProductDto>>(products);
         }
@@ -30,7 +30,7 @@ namespace Service
 
         public async Task<ProductDto> GetProductByIdAsync(int Id)
         {
-            var spec = new ProductWithBrandAndTypeSpec();
+            var spec = new ProductWithBrandAndTypeSpec(Id);
             var product = await _unitOfWork.GetRepository<Product,int>().GetByIdAsync(spec);
             return _mapper.Map<Product,ProductDto>(product);
         }

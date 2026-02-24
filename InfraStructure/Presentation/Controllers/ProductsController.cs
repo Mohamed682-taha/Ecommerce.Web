@@ -10,10 +10,11 @@ namespace Presentation.Controllers
     {
         //Get all products
         //GET : BaseUrl/api/Products
+        //Functionality => get all products | get all products with a specific brandId and typeId
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProductDto>>> GetProducts()
+        public async Task<ActionResult<IEnumerable<ProductDto>>> GetProducts(int? brandId,int? typeId)
         {
-            var products = await _serviceManager.productService.GetAllProductsAsync();
+            var products = await _serviceManager.productService.GetAllProductsAsync(brandId,typeId);
             return Ok(products);
         }
 
