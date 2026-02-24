@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ServiceAbstraction;
+using Shared;
 using Shared.DataTransferObjects;
 
 namespace Presentation.Controllers
@@ -10,11 +11,11 @@ namespace Presentation.Controllers
     {
         //Get all products
         //GET : BaseUrl/api/Products
-        //Functionality => get all products | get all products with a specific brandId and typeId
+        //Functionality => get all products | get all products with a specific brandId and typeId | Sorting
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProductDto>>> GetProducts(int? brandId,int? typeId)
+        public async Task<ActionResult<IEnumerable<ProductDto>>> GetProducts(int? brandId,int? typeId,ProductSortingOptions sortingOptions)
         {
-            var products = await _serviceManager.productService.GetAllProductsAsync(brandId,typeId);
+            var products = await _serviceManager.productService.GetAllProductsAsync(brandId,typeId,sortingOptions);
             return Ok(products);
         }
 

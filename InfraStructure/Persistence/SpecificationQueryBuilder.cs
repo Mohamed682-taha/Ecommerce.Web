@@ -15,6 +15,17 @@ namespace Persistence
             {
                 query = query.Where(specifications.Criteria);
             }
+
+            if ( specifications.OrderBy is not null )
+            {
+                query = query.OrderBy(specifications.OrderBy);
+            }
+
+            if ( specifications.OrderByDesc is not null )
+            {
+                query = query.OrderByDescending(specifications.OrderByDesc);
+            }
+
             if ( specifications.Expressions.Count > 0 )
             {
                 query = specifications.Expressions.Aggregate(query,(currentQuery,includeExpression) => currentQuery.Include(includeExpression));

@@ -3,6 +3,7 @@ using DomainLayer.Interfaces;
 using DomainLayer.Models;
 using Service.Specifications;
 using ServiceAbstraction;
+using Shared;
 using Shared.DataTransferObjects;
 
 namespace Service
@@ -15,9 +16,9 @@ namespace Service
             return _mapper.Map<IEnumerable<ProductBrand>,IEnumerable<BrandDto>>(brands);
         }
 
-        public async Task<IEnumerable<ProductDto>> GetAllProductsAsync(int? brandId,int? typeId)
+        public async Task<IEnumerable<ProductDto>> GetAllProductsAsync(int? brandId,int? typeId , ProductSortingOptions sortingOptions)
         {
-            var spec = new ProductWithBrandAndTypeSpec(brandId,typeId);
+            var spec = new ProductWithBrandAndTypeSpec(brandId,typeId,sortingOptions);
             var products = await _unitOfWork.GetRepository<Product,int>().GetAllAsync(spec);
             return _mapper.Map<IEnumerable<Product>,IEnumerable<ProductDto>>(products);
         }

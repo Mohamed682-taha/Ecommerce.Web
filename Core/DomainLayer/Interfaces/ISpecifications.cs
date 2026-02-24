@@ -8,5 +8,8 @@ namespace DomainLayer.Interfaces
         // contain property that describe dynamic parts of the query
         Expression<Func<TEntity,bool>>? Criteria { get; }
         List<Expression<Func<TEntity,object>>> Expressions { get; }
+        Expression<Func<TEntity,object>> OrderBy { get; }
+        Expression<Func<TEntity,object>> OrderByDesc { get; }
+
     }
 }

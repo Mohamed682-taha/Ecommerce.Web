@@ -14,9 +14,12 @@ namespace Service.Specifications
 
         public List<Expression<Func<TEntity,object>>> Expressions { get; } = [];
 
-        protected void AddIncludes(Expression<Func<TEntity,object>> includeExpressions)
-        {
-            Expressions.Add(includeExpressions);
-        }
+        public Expression<Func<TEntity,object>> OrderBy { get; private set; }
+
+        public Expression<Func<TEntity,object>> OrderByDesc { get; private set; }
+
+        protected void AddIncludes(Expression<Func<TEntity,object>> includeExpressions) => Expressions.Add(includeExpressions);
+        protected void AddOrderBy(Expression<Func<TEntity,object>> expression) => OrderBy = expression;
+        protected void AddOrderByDesc(Expression<Func<TEntity,object>> expression) => OrderByDesc = expression;
     }
 }
