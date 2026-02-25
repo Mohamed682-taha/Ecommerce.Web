@@ -1,11 +1,12 @@
-﻿using Shared.DataTransferObjects;
+﻿using Shared;
+using Shared.DataTransferObjects;
 
 namespace ServiceAbstraction
 {
     public interface IProductService
     {
         //Get all products
-        Task<IEnumerable<ProductDto>> GetAllProductsAsync();
+        Task<PaginatedResult<ProductDto>> GetAllProductsAsync(ProductQueryParams queryParams);
         //Get product by id
         Task<ProductDto> GetProductByIdAsync(int Id);
         //Get all brands

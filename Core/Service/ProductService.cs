@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using DomainLayer.Interfaces;
 using DomainLayer.Models;
+using Service.Specifications;
 using ServiceAbstraction;
+using Shared;
 using Shared.DataTransferObjects;
 
 namespace Service
@@ -14,10 +16,16 @@ namespace Service
             return _mapper.Map<IEnumerable<ProductBrand>,IEnumerable<BrandDto>>(brands);
         }
 
-        public async Task<IEnumerable<ProductDto>> GetAllProductsAsync()
+        public async Task<PaginatedResult<ProductDto>> GetAllProductsAsync(ProductQueryParams queryParams)
         {
-            var products = await _unitOfWork.GetRepository<Product,int>().GetAllAsync();
-            return _mapper.Map<IEnumerable<Product>,IEnumerable<ProductDto>>(products);
+            var spec = new ProductWithBrandAndTypeSpec(queryParams);
+            var repo = _unitOfWork.GetRepository<Product,int>();
+            var products = await repo.GetAllAsync(spec);
+            var productsDto = _mapper.Map<IEnumerable<Product>,IEnumerable<ProductDto>>(products);
+            var productsCount = productsDto.Count();
+            var countSpec = new ProductCountSpec(queryParams);
+            var totalCount = await repo.CountAsync(countSpec);
+            return new PaginatedResult<ProductDto>(productsCount,queryParams.PageIndex,totalCount,productsDto);
         }
 
         public async Task<IEnumerable<TypeDto>> GetAllTypesAsync()
@@ -28,7 +36,8 @@ namespace Service
 
         public async Task<ProductDto> GetProductByIdAsync(int Id)
         {
-            var product = await _unitOfWork.GetRepository<Product,int>().GetByIdAsync(Id);
+            var spec = new ProductWithBrandAndTypeSpec(Id);
+            var product = await _unitOfWork.GetRepository<Product,int>().GetByIdAsync(spec);
             return _mapper.Map<Product,ProductDto>(product);
         }
     }
