@@ -30,6 +30,12 @@ namespace Persistence
             {
                 query = specifications.Expressions.Aggregate(query,(currentQuery,includeExpression) => currentQuery.Include(includeExpression));
             }
+
+            if ( specifications.isPaginated )
+            {
+                query = query.Skip(specifications.Skip).Take(specifications.Take);
+            }
+
             return query;
         }
     }

@@ -36,6 +36,7 @@ namespace Service.Specifications
                 default:
                     break;
             }
+            AddPagination(queryParams.PageSize,queryParams.PageIndex);
         }
 
         //For => get product by id

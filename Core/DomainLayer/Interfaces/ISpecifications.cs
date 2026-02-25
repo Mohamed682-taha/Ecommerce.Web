@@ -10,6 +10,9 @@ namespace DomainLayer.Interfaces
         List<Expression<Func<TEntity,object>>> Expressions { get; }
         Expression<Func<TEntity,object>> OrderBy { get; }
         Expression<Func<TEntity,object>> OrderByDesc { get; }
+        int Take { get; }
+        int Skip { get; }
+        bool isPaginated { get; set; }
 
     }
 }
