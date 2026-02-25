@@ -13,7 +13,7 @@ namespace Presentation.Controllers
         //GET : BaseUrl/api/Products
         //Functionality => get all products | get all products with a specific brandId and typeId | Sorting
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProductDto>>> GetProducts([FromQuery]ProductQueryParams queryParams)
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetProducts([FromQuery]ProductQueryParams queryParams)
         {
             var products = await _serviceManager.productService.GetAllProductsAsync(queryParams);
             return Ok(products);

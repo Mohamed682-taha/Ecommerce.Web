@@ -14,6 +14,12 @@ namespace Persistence.Repositories
             return await SpecificationQueryBuilder.CreateQuery<TEntity,TKey>(query,specifications).ToListAsync();
         }
 
+        public async Task<int> CountAsync(ISpecifications<TEntity,TKey> specifications)
+        {
+            var query = _dbContext.Set<TEntity>();
+            return await SpecificationQueryBuilder.CreateQuery<TEntity,TKey>(query,specifications).CountAsync();
+        }
+
         public async Task<TEntity?> GetByIdAsync(ISpecifications<TEntity,TKey> specifications)
         {
             var query = _dbContext.Set<TEntity>();
