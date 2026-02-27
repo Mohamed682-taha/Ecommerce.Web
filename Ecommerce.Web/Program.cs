@@ -1,5 +1,6 @@
 
 using DomainLayer.Interfaces;
+using Ecommerce.Web.Middlewares;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using Persistence.Data.DbContexts;
@@ -38,6 +39,9 @@ namespace Ecommerce.Web
             await ServiceObject.DataSeedAsync();
 
             // Configure the HTTP request pipeline.
+
+            app.UseMiddleware<CustomExceptionMiddleware>();
+
             if ( app.Environment.IsDevelopment() )
             {
                 app.UseSwagger();
