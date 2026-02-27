@@ -1,4 +1,5 @@
-﻿using Shared.ErrorModels;
+﻿using DomainLayer.Exceptions;
+using Shared.ErrorModels;
 
 namespace Ecommerce.Web.Middlewares
 {
@@ -25,12 +26,16 @@ namespace Ecommerce.Web.Middlewares
                 _logger.LogError(ex,"Something Went Wrong");
 
                 //set status code to 500
-                context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+                context.Response.StatusCode = ex switch
+                {
+                    NotFoundException => StatusCodes.Status404NotFound,
+                    _ => StatusCodes.Status500InternalServerError
+                };
 
                 //set response object
                 var response = new ErrorToReturn()
                 {
-                    StatusCode = 500,
+                    StatusCode = context.Response.StatusCode,
                     ErrorMessage = ex.Message
                 };
                 await context.Response.WriteAsJsonAsync(response);

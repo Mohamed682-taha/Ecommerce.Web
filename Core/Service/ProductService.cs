@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using DomainLayer.Exceptions;
 using DomainLayer.Interfaces;
 using DomainLayer.Models;
 using Service.Specifications;
@@ -38,6 +39,8 @@ namespace Service
         {
             var spec = new ProductWithBrandAndTypeSpec(Id);
             var product = await _unitOfWork.GetRepository<Product,int>().GetByIdAsync(spec);
+            if ( product is null )
+                throw new ProductNotFound(Id);
             return _mapper.Map<Product,ProductDto>(product);
         }
     }
