@@ -1,6 +1,8 @@
 
 using DomainLayer.Interfaces;
+using Ecommerce.Web.Factories;
 using Ecommerce.Web.Middlewares;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using Persistence.Data.DbContexts;
@@ -8,6 +10,7 @@ using Persistence.Repositories;
 using Service;
 using Service.MappingProfiles;
 using ServiceAbstraction;
+using Shared.ErrorModels;
 
 namespace Ecommerce.Web
 {
@@ -31,6 +34,11 @@ namespace Ecommerce.Web
             builder.Services.AddAutoMapper(p => p.AddProfile(new ProductProfile()));
             builder.Services.AddScoped<IServiceManager,ServiceManager>();
             builder.Services.AddSingleton<PictureResolver>();
+            builder.Services.Configure<ApiBehaviorOptions>((options) =>
+            {
+                options.InvalidModelStateResponseFactory = ApiValidationErrorBehaviour.ConfigureApiBehaviour;
+
+            });
 
             var app = builder.Build();
 
