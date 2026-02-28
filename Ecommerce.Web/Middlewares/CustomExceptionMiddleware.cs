@@ -19,27 +19,46 @@ namespace Ecommerce.Web.Middlewares
             try
             {
                 await _next.Invoke(context);
+                await NotFoundEndpointHandler(context);
             }
             catch ( Exception ex )
             {
                 //log error in console
                 _logger.LogError(ex,"Something Went Wrong");
+                await ExceptionHandler(context,ex);
 
-                //set status code to 500
-                context.Response.StatusCode = ex switch
-                {
-                    NotFoundException => StatusCodes.Status404NotFound,
-                    _ => StatusCodes.Status500InternalServerError
-                };
+            }
+        }
 
-                //set response object
+        private static async Task ExceptionHandler(HttpContext context,Exception ex)
+        {
+            //set status code to 500
+            context.Response.StatusCode = ex switch
+            {
+                NotFoundException => StatusCodes.Status404NotFound,
+                _ => StatusCodes.Status500InternalServerError
+            };
+
+            //set response object
+            var response = new ErrorToReturn()
+            {
+                StatusCode = context.Response.StatusCode,
+                ErrorMessage = ex.Message
+            };
+            //change response object to json and change content-type to application/json
+            await context.Response.WriteAsJsonAsync(response);
+        }
+
+        private static async Task NotFoundEndpointHandler(HttpContext context)
+        {
+            if ( context.Response.StatusCode == StatusCodes.Status404NotFound )
+            {
                 var response = new ErrorToReturn()
                 {
-                    StatusCode = context.Response.StatusCode,
-                    ErrorMessage = ex.Message
+                    StatusCode = StatusCodes.Status404NotFound,
+                    ErrorMessage = $"Endpoint: {context.Request.Path} was not found"
                 };
                 await context.Response.WriteAsJsonAsync(response);
-
             }
         }
     }
