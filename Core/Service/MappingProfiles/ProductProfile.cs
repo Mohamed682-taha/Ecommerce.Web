@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using DomainLayer.Models.ProductModels;
-using Shared.DataTransferObjects;
+using Shared.DataTransferObjects.ProductModelsDto;
 
 namespace Service.MappingProfiles
 {
