@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using AutoMapper;
+using Microsoft.Extensions.DependencyInjection;
 using Service.MappingProfiles;
 using ServiceAbstraction;
 
@@ -8,7 +9,7 @@ namespace Service.ServicesRegistration
     {
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
-            services.AddAutoMapper(p => p.AddProfile(new ProductProfile()));
+            services.AddAutoMapper(p => p.AddProfiles(new List<Profile> { new ProductProfile(),new BasketProfile()}));
             services.AddScoped<IServiceManager,ServiceManager>();
             services.AddSingleton<PictureResolver>();
             return services;
