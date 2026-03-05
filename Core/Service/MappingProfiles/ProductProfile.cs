@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using DomainLayer.Models;
+using DomainLayer.Models.ProductModels;
 using Shared.DataTransferObjects;
 
 namespace Service.MappingProfiles

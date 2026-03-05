@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using DomainLayer.Exceptions;
 using DomainLayer.Interfaces;
-using DomainLayer.Models;
+using DomainLayer.Models.ProductModels;
 using Service.Specifications;
 using ServiceAbstraction;
 using Shared;

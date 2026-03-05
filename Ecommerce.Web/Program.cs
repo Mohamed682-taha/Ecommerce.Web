@@ -1,18 +1,6 @@
-
-using DomainLayer.Interfaces;
 using Ecommerce.Web.Extensions;
-using Ecommerce.Web.Factories;
-using Ecommerce.Web.Middlewares;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Persistence;
-using Persistence.Data.DbContexts;
-using Persistence.Repositories;
-using Service;
-using Service.MappingProfiles;
 using Service.ServicesRegistration;
-using ServiceAbstraction;
-using Shared.ErrorModels;
 
 namespace Ecommerce.Web
 {

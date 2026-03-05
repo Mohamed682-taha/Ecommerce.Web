@@ -1,5 +1,5 @@
 ﻿using DomainLayer.Interfaces;
-using DomainLayer.Models;
+using DomainLayer.Models.ProductModels;
 using Microsoft.EntityFrameworkCore;
 using Persistence.Data.DbContexts;
 
