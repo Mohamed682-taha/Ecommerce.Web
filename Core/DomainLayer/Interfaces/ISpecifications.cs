@@ -1,4 +1,4 @@
-﻿using DomainLayer.Models;
+﻿using DomainLayer.Models.ProductModels;
 using System.Linq.Expressions;
 
 namespace DomainLayer.Interfaces
