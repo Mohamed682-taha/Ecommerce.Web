@@ -20,7 +20,7 @@ namespace Ecommerce.Web
 
             var app = builder.Build();
 
-            await app.SeedDatabaseAsync();
+            await app.MigrateDatabaseAndSeedAsync();
 
             // Configure the HTTP request pipeline.
             app.UseCustomExceptionHandler();
