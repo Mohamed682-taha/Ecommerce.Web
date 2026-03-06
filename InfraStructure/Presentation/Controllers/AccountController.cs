@@ -1,4 +1,5 @@
 ﻿using DomainLayer.Exceptions;
+using DomainLayer.Interfaces;
 using DomainLayer.Models.IdentityModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -6,7 +7,8 @@ using Shared.DataTransferObjects.IdentityModelsDto;
 
 namespace Presentation.Controllers
 {
-    public class AccountController(UserManager<AppUser> _userManager) : ApiBaseController
+    public class AccountController(UserManager<AppUser> _userManager,SignInManager<AppUser> _signInManager,
+        ITokenService _tokenService) : ApiBaseController
     {
         // POST : BaseUrl/api/Account/Register
         [HttpPost("Register")]
@@ -30,9 +32,27 @@ namespace Presentation.Controllers
             {
                 Email = registerDto.Email,
                 DisplayName = registerDto.DisplayName,
-                Token = "this is a token"
+                Token = await _tokenService.CreateTokenAsync(user)
             };
             return Ok(userDto);
+        }
+
+        // POST: BaseUrl/api/Account/Login
+        [HttpPost("Login")]
+        public async Task<ActionResult<UserDto>> Login(LoginDto loginDto)
+        {
+            var user = await _userManager.FindByEmailAsync(loginDto.Email);
+            if ( user is null )
+                throw new UnAuthorizedException("Invalid Login");
+            var result = await _signInManager.CheckPasswordSignInAsync(user,loginDto.Password,false);
+            if ( !result.Succeeded )
+                throw new UnAuthorizedException("Invalid Login");
+            return new UserDto()
+            {
+                Email = user.Email!,
+                DisplayName = user.DisplayName,
+                Token = await _tokenService.CreateTokenAsync(user)
+            };
         }
     }
 }

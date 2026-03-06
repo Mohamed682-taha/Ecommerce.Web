@@ -28,6 +28,7 @@ namespace Persistence
             {
                 return ConnectionMultiplexer.Connect(configuration.GetConnectionString("RedisConnection"));
             });
+            services.AddScoped<ITokenService,TokenService>();
             return services;
         }
     }
