@@ -17,6 +17,10 @@ namespace Persistence
             {
                 options.UseSqlServer(configuration.GetConnectionString("DefautConnection"));
             });
+            services.AddDbContext<StoreIdentityDbContext>(options =>
+            {
+                options.UseSqlServer(configuration.GetConnectionString("IdentityConnection"));
+            });
             services.AddScoped<IDataSeeding,DataSeeding>();
             services.AddScoped<IUnitOfWork,UnitOfWork>();
             services.AddScoped<IBasketRepository,BasketRepository>();
