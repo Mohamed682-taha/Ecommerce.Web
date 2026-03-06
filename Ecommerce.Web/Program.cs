@@ -1,5 +1,8 @@
+using DomainLayer.Models.IdentityModels;
 using Ecommerce.Web.Extensions;
+using Microsoft.AspNetCore.Identity;
 using Persistence;
+using Persistence.Data.DbContexts;
 using Service.ServicesRegistration;
 
 namespace Ecommerce.Web
@@ -17,6 +20,7 @@ namespace Ecommerce.Web
             builder.Services.AddInfrastructureServices(builder.Configuration);
             builder.Services.AddApplicationServices();
             builder.Services.AddConfigureServices();
+            builder.Services.AddIdentitySerives();
 
             var app = builder.Build();
 

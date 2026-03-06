@@ -19,6 +19,7 @@ namespace Ecommerce.Web.Extensions
                 var IdentityDbContext = services.GetRequiredService<StoreIdentityDbContext>();
                 await dbContext.Database.MigrateAsync();
                 await IdentityDbContext.Database.MigrateAsync();
+                await ServiceObject.IdentityDataSeedAsync();
                 await ServiceObject.DataSeedAsync();
 
             }
