@@ -1,6 +1,8 @@
-﻿using DomainLayer.Exceptions;
+﻿using AutoMapper;
+using DomainLayer.Exceptions;
 using DomainLayer.Interfaces;
 using DomainLayer.Models.IdentityModels;
+using Ecommerce.Web.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -10,7 +12,9 @@ using System.Security.Claims;
 namespace Presentation.Controllers
 {
     public class AccountController(UserManager<AppUser> _userManager,SignInManager<AppUser> _signInManager,
-        ITokenService _tokenService) : ApiBaseController
+        ITokenService _tokenService,
+        IMapper _mapper
+        ) : ApiBaseController
     {
         // POST : BaseUrl/api/Account/Register
         [HttpPost("Register")]
@@ -71,6 +75,16 @@ namespace Presentation.Controllers
                 Token = await _tokenService.CreateTokenAsync(user)
             };
             return returnedUser;
+        }
+
+        // GET : BaseUrl/api/Account/Address
+        [Authorize]
+        [HttpGet("Address")]
+        public async Task<ActionResult<AddressDto>> GetCurrentUserAddress()
+        {
+            var user = await _userManager.FindUserWithAddress(User);
+            var mappedAddress = _mapper.Map<Address,AddressDto>(user.Address);
+            return Ok(mappedAddress);
         }
     }
 }
