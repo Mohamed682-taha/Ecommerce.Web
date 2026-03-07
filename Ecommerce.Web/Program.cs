@@ -20,7 +20,7 @@ namespace Ecommerce.Web
             builder.Services.AddInfrastructureServices(builder.Configuration);
             builder.Services.AddApplicationServices();
             builder.Services.AddConfigureServices();
-            builder.Services.AddIdentitySerives();
+            builder.Services.AddIdentitySerives(builder.Configuration);
 
             var app = builder.Build();
 
@@ -36,7 +36,8 @@ namespace Ecommerce.Web
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 
-            //app.UseAuthorization();
+            app.UseAuthentication();
+            app.UseAuthorization();
             app.MapControllers();
             app.Run();
         }

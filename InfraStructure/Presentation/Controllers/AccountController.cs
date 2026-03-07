@@ -1,9 +1,11 @@
 ﻿using DomainLayer.Exceptions;
 using DomainLayer.Interfaces;
 using DomainLayer.Models.IdentityModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Shared.DataTransferObjects.IdentityModelsDto;
+using System.Security.Claims;
 
 namespace Presentation.Controllers
 {
@@ -53,6 +55,22 @@ namespace Presentation.Controllers
                 DisplayName = user.DisplayName,
                 Token = await _tokenService.CreateTokenAsync(user)
             };
+        }
+
+        // GET: BaseUrl/api/Account/GetCurrentUser
+        [Authorize]
+        [HttpGet("GetCurrentUser")]
+        public async Task<ActionResult<UserDto>> GetCurrentUser()
+        {
+            var Email = User.FindFirstValue(ClaimTypes.Email);
+            var user = await _userManager.FindByEmailAsync(Email!);
+            var returnedUser = new UserDto()
+            {
+                DisplayName = user!.DisplayName,
+                Email = user.Email!,
+                Token = await _tokenService.CreateTokenAsync(user)
+            };
+            return returnedUser;
         }
     }
 }
