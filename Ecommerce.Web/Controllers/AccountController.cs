@@ -20,6 +20,10 @@ namespace Presentation.Controllers
         [HttpPost("Register")]
         public async Task<ActionResult<UserDto>> Register(RegisterDto registerDto)
         {
+
+            if ( CheckIfEmailExists(registerDto.Email).Result.Value )
+                throw new BadRequestException("Email Is Aleardy In Use");
+
             var user = new AppUser()
             {
                 Email = registerDto.Email,
@@ -86,5 +90,24 @@ namespace Presentation.Controllers
             var mappedAddress = _mapper.Map<Address,AddressDto>(user.Address);
             return Ok(mappedAddress);
         }
+
+        [Authorize]
+        [HttpPut("Address")]
+        public async Task<ActionResult<AddressDto>> UpdateCurrentUserAddress(AddressDto dto)
+        {
+            var user = await _userManager.FindUserWithAddress(User);
+            var mappedAddress = _mapper.Map<AddressDto,Address>(dto);
+            mappedAddress.Id = user.Address.Id;
+            user.Address = mappedAddress;
+            var result = await _userManager.UpdateAsync(user);
+            if ( !result.Succeeded )
+                throw new BadRequestException("Failed To Update Address");
+            return Ok(dto);
+        }
+
+        [HttpGet("CheckEmailExists")]
+        public async Task<ActionResult<bool>> CheckIfEmailExists(string email) => await _userManager.FindByEmailAsync(email) is not null;
+
+
     }
 }
