@@ -1,5 +1,6 @@
 ﻿using DomainLayer.Interfaces;
 using DomainLayer.Models.IdentityModels;
+using DomainLayer.Models.OrderModels;
 using DomainLayer.Models.ProductModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -14,9 +15,7 @@ namespace Persistence
         {
             if ( !_dbContext.ProductBrands.Any() )
             {
-                //read files as string
                 var productBrand = File.OpenRead(@"..\InfraStructure\Persistence\Data\DataSeed\brands.json");
-                //convert from string to c# objects
                 var productBrands = await JsonSerializer.DeserializeAsync<List<ProductBrand>>(productBrand);
                 if ( productBrands is not null && productBrands.Any() )
                 {
@@ -26,9 +25,7 @@ namespace Persistence
 
             if ( !_dbContext.ProductTypes.Any() )
             {
-                //read files as string
                 var productType = File.OpenRead(@"..\InfraStructure\Persistence\Data\DataSeed\types.json");
-                //convert from string to c# objects
                 var productTypes = await JsonSerializer.DeserializeAsync<List<ProductType>>(productType);
                 if ( productTypes is not null && productTypes.Any() )
                 {
@@ -38,13 +35,20 @@ namespace Persistence
 
             if ( !_dbContext.Products.Any() )
             {
-                //read files as string
                 var product = File.OpenRead(@"..\InfraStructure\Persistence\Data\DataSeed\products.json");
-                //convert from string to c# objects
                 var products = await JsonSerializer.DeserializeAsync<List<Product>>(product);
                 if ( products is not null && products.Any() )
                 {
                     await _dbContext.Products.AddRangeAsync(products);
+                }
+            }
+            if ( !_dbContext.DeliveryMethods.Any() )
+            {
+                var deliveryMethod = File.OpenRead(@"..\InfraStructure\Persistence\Data\DataSeed\delivery.json");
+                var deliveryMethods = await JsonSerializer.DeserializeAsync<List<DeliveryMethod>>(deliveryMethod);
+                if ( deliveryMethods is not null && deliveryMethods.Any() )
+                {
+                    await _dbContext.DeliveryMethods.AddRangeAsync(deliveryMethods);
                 }
             }
             await _dbContext.SaveChangesAsync();

@@ -4,6 +4,19 @@ namespace DomainLayer.Models.OrderModels
 {
     public class OrderItem : BaseEntity<int>
     {
+        public OrderItem()
+        {
+            
+        }
+        public OrderItem(int productId,string productName,string pictureUrl,int quantity,decimal price)
+        {
+            ProductId = productId;
+            ProductName = productName;
+            PictureUrl = pictureUrl;
+            Quantity = quantity;
+            Price = price;
+        }
+
         public int ProductId { get; set; }
         public string ProductName { get; set; }
         public string PictureUrl { get; set; }
