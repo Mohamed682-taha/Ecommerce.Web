@@ -1,5 +1,8 @@
+using DomainLayer.Models.IdentityModels;
 using Ecommerce.Web.Extensions;
+using Microsoft.AspNetCore.Identity;
 using Persistence;
+using Persistence.Data.DbContexts;
 using Service.ServicesRegistration;
 
 namespace Ecommerce.Web
@@ -17,10 +20,11 @@ namespace Ecommerce.Web
             builder.Services.AddInfrastructureServices(builder.Configuration);
             builder.Services.AddApplicationServices();
             builder.Services.AddConfigureServices();
+            builder.Services.AddIdentitySerives(builder.Configuration);
 
             var app = builder.Build();
 
-            await app.SeedDatabaseAsync();
+            await app.MigrateDatabaseAndSeedAsync();
 
             // Configure the HTTP request pipeline.
             app.UseCustomExceptionHandler();
@@ -32,7 +36,8 @@ namespace Ecommerce.Web
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 
-            //app.UseAuthorization();
+            app.UseAuthentication();
+            app.UseAuthorization();
             app.MapControllers();
             app.Run();
         }

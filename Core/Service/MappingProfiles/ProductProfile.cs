@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
+using DomainLayer.Models.IdentityModels;
 using DomainLayer.Models.ProductModels;
+using Shared.DataTransferObjects.IdentityModelsDto;
 using Shared.DataTransferObjects.ProductModelsDto;
 
 namespace Service.MappingProfiles
@@ -14,7 +16,7 @@ namespace Service.MappingProfiles
                 .ForMember(dest => dest.TypeName,options => options.MapFrom(src => src.ProductType.Name))
                 .ForMember(dest => dest.PictureUrl,options => options.MapFrom<PictureResolver>());
             CreateMap<ProductType,TypeDto>();
-
+            CreateMap<Address,AddressDto>().ReverseMap();
         }
     }
 }
