@@ -4,7 +4,7 @@ namespace DomainLayer.Interfaces
 {
     public interface IGenericRepository<TEntity, TKey> where TEntity : BaseEntity<TKey>
     {
-        Task<IEnumerable<TEntity>> GetAllAsync(ISpecifications<TEntity,TKey> specifications);
+        Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecifications<TEntity,TKey> specifications);
         Task<IEnumerable<TEntity>> GetAllAsync();
         Task<int> CountAsync(ISpecifications<TEntity,TKey> specifications);
         Task<TEntity?> GetByIdAsync(ISpecifications<TEntity,TKey> specifications);

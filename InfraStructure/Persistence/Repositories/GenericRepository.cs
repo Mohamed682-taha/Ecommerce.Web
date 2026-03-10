@@ -8,7 +8,7 @@ namespace Persistence.Repositories
     public class GenericRepository<TEntity, TKey>(StoreDbContext _dbContext) : IGenericRepository<TEntity,TKey> where TEntity : BaseEntity<TKey>
     {
 
-        public async Task<IEnumerable<TEntity>> GetAllAsync(ISpecifications<TEntity,TKey> specifications)
+        public async Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecifications<TEntity,TKey> specifications)
         {
             var query = _dbContext.Set<TEntity>();
             return await SpecificationQueryBuilder.CreateQuery<TEntity,TKey>(query,specifications).ToListAsync();

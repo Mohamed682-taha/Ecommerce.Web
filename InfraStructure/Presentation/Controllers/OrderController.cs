@@ -18,5 +18,15 @@ namespace Presentation.Controllers
             var order = await _serviceManager.orderService.CreateOrderAsync(BuyerEmail!,orderParameters.BasketId,orderParameters.DeliveryMethodId,orderParameters.ShippingAddress);
             return Ok(order);
         }
+
+        // GET : /api/Order
+        [HttpGet]
+        [Authorize]
+        public async Task<ActionResult<IReadOnlyList<OrderDto>>> GetOrdersForSpecificUser()
+        {
+            var BuyerEmail = User.FindFirstValue(ClaimTypes.Email);
+            var orders = await _serviceManager.orderService.GetOrdersForSpecificUserAsync(BuyerEmail!);
+            return Ok(orders);
+        }
     }
 }

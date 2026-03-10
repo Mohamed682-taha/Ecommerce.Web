@@ -3,6 +3,7 @@ using DomainLayer.Exceptions;
 using DomainLayer.Interfaces;
 using DomainLayer.Models.OrderModels;
 using DomainLayer.Models.ProductModels;
+using Service.Specifications;
 using ServiceAbstraction;
 using Shared.DataTransferObjects.OrderModelsDto;
 
@@ -59,9 +60,14 @@ namespace Service
             throw new NotImplementedException();
         }
 
-        public Task<IReadOnlyList<OrderDto>> GetOrdersForSpecificUserAsync(string BuyerEmail)
+        public async Task<IReadOnlyList<OrderDto>> GetOrdersForSpecificUserAsync(string BuyerEmail)
         {
-            throw new NotImplementedException();
+            var spec = new OrderSpecification(BuyerEmail);
+            var orders = await _unitOfWork.GetRepository<Order,int>().GetAllAsync(spec);
+            if ( orders is null )
+                throw new OrderNotFound("No Orders For This User");
+            var mappedOrder = _mapper.Map<IReadOnlyList<Order>,IReadOnlyList<OrderDto>>(orders);
+            return mappedOrder;
         }
     }
 }
