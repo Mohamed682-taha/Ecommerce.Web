@@ -55,9 +55,14 @@ namespace Service
             return mappedOrder;
         }
 
-        public Task<OrderDto> GetOrderByIdForSpecificUserAsync(string BuyerEamil,int OrderId)
+        public async Task<OrderDto> GetOrderByIdForSpecificUserAsync(string BuyerEamil,int OrderId)
         {
-            throw new NotImplementedException();
+            var spec = new OrderSpecification(BuyerEamil,OrderId);
+            var order = await _unitOfWork.GetRepository<Order,int>().GetByIdAsync(spec);
+            var mappedOrder = _mapper.Map<Order,OrderDto>(order);
+            if ( order is null )
+                throw new OrderNotFound(OrderId);
+            return mappedOrder;
         }
 
         public async Task<IReadOnlyList<OrderDto>> GetOrdersForSpecificUserAsync(string BuyerEmail)
