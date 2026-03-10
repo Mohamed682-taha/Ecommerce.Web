@@ -11,5 +11,8 @@ namespace Service
 
         private readonly Lazy<IBasketService> _basketService = new Lazy<IBasketService>(() => new BasketService(_basketRepository,_mapper));
         public IBasketService basketService => _basketService.Value;
+
+        private readonly Lazy<IOrderService> _orderService = new Lazy<IOrderService>(() => new OrderService(_basketRepository,_unitOfWork,_mapper));
+        public IOrderService orderService => _orderService.Value;
     }
 }

@@ -4,5 +4,6 @@
     {
         IProductService productService { get; }
         IBasketService basketService { get; }
+        IOrderService orderService { get; }
     }
 }
