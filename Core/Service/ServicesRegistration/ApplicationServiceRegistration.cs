@@ -12,6 +12,7 @@ namespace Service.ServicesRegistration
             services.AddAutoMapper(p => p.AddProfiles(new List<Profile> { new ProductProfile(),new BasketProfile(),new OrderProfile() }));
             services.AddScoped<IServiceManager,ServiceManager>();
             services.AddSingleton<PictureResolver>();
+            services.AddSingleton<OrderPictureResolver>();
             return services;
         }
     }

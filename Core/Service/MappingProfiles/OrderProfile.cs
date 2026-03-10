@@ -8,8 +8,11 @@ namespace Service.MappingProfiles
     {
         public OrderProfile()
         {
-            CreateMap<Order,OrderDto>().ForMember(dest => dest.Status,options => options.MapFrom(src => src.Status));
-            CreateMap<OrderItem,OrderItemDto>();
+            CreateMap<Order,OrderDto>()
+                .ForMember(dest => dest.DeliveryMethod,options => options.MapFrom(src => src.DeliveryMethod.ShortName))
+                .ForMember(dest => dest.DeliveryMethodCost,options => options.MapFrom(src => src.DeliveryMethod.Cost));
+            CreateMap<OrderItem,OrderItemDto>()
+                .ForMember(dest => dest.PictureUrl,options => options.MapFrom<OrderPictureResolver>());
             CreateMap<DeliveryMethod,DeliveryMethodDto>();
             CreateMap<AddressOrderDto,Address>().ReverseMap();
         }

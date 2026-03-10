@@ -6,7 +6,7 @@ namespace DomainLayer.Models.OrderModels
     {
         public Order()
         {
-            
+
         }
         public Order(string buyerEmail,Address shippingAddress,DeliveryMethod deliveryMethod,ICollection<OrderItem> items,decimal subTotal)
         {
