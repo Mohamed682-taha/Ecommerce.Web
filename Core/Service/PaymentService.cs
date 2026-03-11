@@ -1,16 +1,17 @@
-﻿using DomainLayer.Exceptions;
+﻿using AutoMapper;
+using DomainLayer.Exceptions;
 using DomainLayer.Interfaces;
 using DomainLayer.Models.BasketModels;
 using DomainLayer.Models.OrderModels;
-using DomainLayer.Models.ProductModels;
 using Microsoft.Extensions.Configuration;
+using Shared.DataTransferObjects.BasketModelsDto;
 using Stripe;
 
 namespace Service
 {
-    public class PaymentService(IConfiguration _configuration,IBasketRepository _basketRepository,IUnitOfWork _unitOfWork) : IPaymentService
+    public class PaymentService(IConfiguration _configuration,IBasketRepository _basketRepository,IUnitOfWork _unitOfWork,IMapper _mapper) : IPaymentService
     {
-        public async Task<CustomerBasket> CreateOrUpdatePaymentIntent(string BasketId)
+        public async Task<CustomerBasketDto> CreateOrUpdatePaymentIntent(string BasketId)
         {
             // Amount = subtotal => (Price * Quatntity) + DM.Cost
             StripeConfiguration.ApiKey = _configuration["StripeSettings:Secretkey"];
@@ -62,7 +63,8 @@ namespace Service
                 basket.ClientSecret = paymentIntent.ClientSecret;
             }
             await _basketRepository.CreateOrUpdateBasketAsync(basket);
-            return basket;
+            var mappedBasket = _mapper.Map<CustomerBasket,CustomerBasketDto>(basket);
+            return mappedBasket;
         }
     }
 }
