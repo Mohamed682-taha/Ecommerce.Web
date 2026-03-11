@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using DomainLayer.Interfaces;
+using DomainLayer.Models.OrderModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ServiceAbstraction;
 using Shared.DataTransferObjects.OrderModelsDto;
@@ -6,7 +8,7 @@ using System.Security.Claims;
 
 namespace Presentation.Controllers
 {
-    public class OrderController(IServiceManager _serviceManager) : ApiBaseController
+    public class OrderController(IServiceManager _serviceManager,IUnitOfWork _unitOfWork) : ApiBaseController
     {
 
         // POST : api/Order
@@ -37,6 +39,14 @@ namespace Presentation.Controllers
             var BuyerEmail = User.FindFirstValue(ClaimTypes.Email);
             var order = await _serviceManager.orderService.GetOrderByIdForSpecificUserAsync(BuyerEmail!,Id);
             return Ok(order);
+        }
+
+        // GET : api/Order/DeliveryMethods
+        [HttpGet("DeliveryMethods")]
+        public async Task<ActionResult<IReadOnlyList<DeliveryMethod>>> GetDeliveryMethods()
+        {
+            var deliveryMethods = await _unitOfWork.GetRepository<DeliveryMethod,int>().GetAllAsync();
+            return Ok(deliveryMethods);
         }
     }
 }

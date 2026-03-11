@@ -32,7 +32,7 @@ namespace Persistence.Repositories
 
         public void Update(TEntity entity) => _dbContext.Set<TEntity>().Update(entity);
 
-        public async Task<IEnumerable<TEntity>> GetAllAsync() => await _dbContext.Set<TEntity>().ToListAsync();
+        public async Task<IReadOnlyList<TEntity>> GetAllAsync() => await _dbContext.Set<TEntity>().ToListAsync();
         public async Task<TEntity?> GetByIdAsync(int Id) => await _dbContext.Set<TEntity>().FindAsync(Id);
 
     }

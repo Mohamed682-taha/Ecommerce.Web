@@ -13,7 +13,6 @@ namespace Service.MappingProfiles
                 .ForMember(dest => dest.DeliveryMethodCost,options => options.MapFrom(src => src.DeliveryMethod.Cost));
             CreateMap<OrderItem,OrderItemDto>()
                 .ForMember(dest => dest.PictureUrl,options => options.MapFrom<OrderPictureResolver>());
-            CreateMap<DeliveryMethod,DeliveryMethodDto>();
             CreateMap<AddressOrderDto,Address>().ReverseMap();
         }
     }
