@@ -12,7 +12,8 @@ namespace Service
     public class OrderService(
         IBasketRepository basketRepository,
         IUnitOfWork unitOfWork,
-        IMapper mapper
+        IMapper mapper,
+        IServiceManager _serviceManager
         ) : IOrderService
     {
         private readonly IBasketRepository _basketRepository = basketRepository;
@@ -43,7 +44,16 @@ namespace Service
             var deliveryMethod = await _unitOfWork.GetRepository<DeliveryMethod,int>().GetByIdAsync(DeliveryMethodId);
 
             var mappedAddress = _mapper.Map<AddressOrderDto,Address>(ShippingAddress);
-            var order = new Order(BuyerEmail,mappedAddress,deliveryMethod!,orderItems,subTotal);
+
+            var spec = new OrderWithPaymentIntentIdSpec(basket.PaymentIntentId);
+            var existingOrder = await _unitOfWork.GetRepository<Order,int>().GetEntityAsync(spec);
+            if ( existingOrder is not null )
+            {
+                _unitOfWork.GetRepository<Order,int>().Remove(existingOrder);
+                await _serviceManager.paymentService.CreateOrUpdatePaymentIntent(BasketId);
+            }
+
+            var order = new Order(BuyerEmail,mappedAddress,deliveryMethod!,orderItems,subTotal,basket.PaymentIntentId);
 
             await _unitOfWork.GetRepository<Order,int>().AddAsync(order);
             var result = await _unitOfWork.SaveChangesAsync();
@@ -58,7 +68,7 @@ namespace Service
         public async Task<OrderDto> GetOrderByIdForSpecificUserAsync(string BuyerEamil,int OrderId)
         {
             var spec = new OrderSpecification(BuyerEamil,OrderId);
-            var order = await _unitOfWork.GetRepository<Order,int>().GetByIdAsync(spec);
+            var order = await _unitOfWork.GetRepository<Order,int>().GetEntityAsync(spec);
             var mappedOrder = _mapper.Map<Order,OrderDto>(order);
             if ( order is null )
                 throw new OrderNotFound(OrderId);

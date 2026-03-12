@@ -20,7 +20,7 @@ namespace Persistence.Repositories
             return await SpecificationQueryBuilder.CreateQuery<TEntity,TKey>(query,specifications).CountAsync();
         }
 
-        public async Task<TEntity?> GetByIdAsync(ISpecifications<TEntity,TKey> specifications)
+        public async Task<TEntity?> GetEntityAsync(ISpecifications<TEntity,TKey> specifications)
         {
             var query = _dbContext.Set<TEntity>();
             return await SpecificationQueryBuilder.CreateQuery<TEntity,TKey>(query,specifications).FirstOrDefaultAsync();

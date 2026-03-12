@@ -38,7 +38,7 @@ namespace Service
         public async Task<ProductDto> GetProductByIdAsync(int Id)
         {
             var spec = new ProductWithBrandAndTypeSpec(Id);
-            var product = await _unitOfWork.GetRepository<Product,int>().GetByIdAsync(spec);
+            var product = await _unitOfWork.GetRepository<Product,int>().GetEntityAsync(spec);
             if ( product is null )
                 throw new ProductNotFound(Id);
             return _mapper.Map<Product,ProductDto>(product);
