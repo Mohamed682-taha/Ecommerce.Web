@@ -4,7 +4,9 @@ using DomainLayer.Interfaces;
 using DomainLayer.Models.BasketModels;
 using DomainLayer.Models.OrderModels;
 using Microsoft.Extensions.Configuration;
+using Service.Specifications;
 using Shared.DataTransferObjects.BasketModelsDto;
+using Shared.DataTransferObjects.OrderModelsDto;
 using Stripe;
 
 namespace Service
@@ -65,6 +67,18 @@ namespace Service
             await _basketRepository.CreateOrUpdateBasketAsync(basket);
             var mappedBasket = _mapper.Map<CustomerBasket,CustomerBasketDto>(basket);
             return mappedBasket;
+        }
+
+        public async Task<OrderDto> UpdatePaymentIntentToSucceddOrFailed(string PaymentIntentId,bool flag)
+        {
+            var spec = new OrderWithPaymentIntentIdSpec(PaymentIntentId);
+            var repo = _unitOfWork.GetRepository<Order,int>();
+            var order = await repo.GetEntityAsync(spec);
+            order.Status = flag ? OrderStatus.PaymentRecieved : OrderStatus.PaymentFailed;
+            repo.Update(order);
+            await _unitOfWork.SaveChangesAsync();
+            var mappedOrder = _mapper.Map<Order,OrderDto>(order);
+            return mappedOrder;
         }
     }
 }
