@@ -15,7 +15,11 @@ namespace Persistence
 
             services.AddDbContext<StoreDbContext>(options =>
             {
-                options.UseSqlServer(configuration.GetConnectionString("DefautConnection"));
+                options.UseSqlServer(configuration.GetConnectionString("DefautConnection"),
+                    sqlServerOptionsAction: sqloptions =>
+                    {
+                        sqloptions.EnableRetryOnFailure();
+                    });
             });
             services.AddDbContext<StoreIdentityDbContext>(options =>
             {

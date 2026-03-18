@@ -2,7 +2,7 @@
 {
     public class ProductQueryParams
     {
-        private const int DefaultPageSize = 1;
+        private const int DefaultPageSize = 5;
         private const int MaxPageSize = 10;
         public int? brandId { get; set; }
         public int? typeId { get; set; }
