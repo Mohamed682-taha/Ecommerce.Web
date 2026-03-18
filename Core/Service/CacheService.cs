@@ -18,7 +18,7 @@ namespace Service
             await _database.StringSetAsync(CacheKey,serializedResponse,ExpireTime);
         }
 
-        public async Task<string?> GetCachedData(string CacheKey)
+        public async Task<string?> GetCachedDataAsync(string CacheKey)
         {
             var cachedRespone = await _database.StringGetAsync(CacheKey);
             if ( cachedRespone.IsNullOrEmpty )

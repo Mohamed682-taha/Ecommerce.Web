@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Presentation.Controllers.Helper;
 using ServiceAbstraction;
 using Shared;
 using Shared.DataTransferObjects.ProductModelsDto;
@@ -12,8 +13,9 @@ namespace Presentation.Controllers
         //Get all products
         //GET : BaseUrl/api/Products
         //Functionality => get all products | get all products with a specific brandId and typeId | Sorting
+        [CachedAttribute(300)]
         [HttpGet]
-        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetProducts([FromQuery]ProductQueryParams queryParams)
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetProducts([FromQuery] ProductQueryParams queryParams)
         {
             var products = await _serviceManager.productService.GetAllProductsAsync(queryParams);
             return Ok(products);

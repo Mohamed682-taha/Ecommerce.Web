@@ -13,7 +13,7 @@ namespace Service
         IBasketRepository basketRepository,
         IUnitOfWork unitOfWork,
         IMapper mapper,
-        IServiceManager _serviceManager
+        IPaymentService _paymentService
         ) : IOrderService
     {
         private readonly IBasketRepository _basketRepository = basketRepository;
@@ -50,7 +50,7 @@ namespace Service
             if ( existingOrder is not null )
             {
                 _unitOfWork.GetRepository<Order,int>().Remove(existingOrder);
-                await _serviceManager.paymentService.CreateOrUpdatePaymentIntent(BasketId);
+                await _paymentService.CreateOrUpdatePaymentIntent(BasketId);
             }
 
             var order = new Order(BuyerEmail,mappedAddress,deliveryMethod!,orderItems,subTotal,basket.PaymentIntentId);
