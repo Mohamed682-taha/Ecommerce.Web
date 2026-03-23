@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using DomainLayer.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 using Service.MappingProfiles;
 using ServiceAbstraction;
@@ -13,6 +14,8 @@ namespace Service.ServicesRegistration
             services.AddScoped<IServiceManager,ServiceManager>();
             services.AddSingleton<PictureResolver>();
             services.AddSingleton<OrderPictureResolver>();
+            services.AddSingleton<ICacheService,CacheService>();
+            services.AddScoped<IPaymentService,PaymentService>();
             return services;
         }
     }
