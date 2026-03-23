@@ -84,5 +84,12 @@ namespace Service
             var mappedOrder = _mapper.Map<IReadOnlyList<Order>,IReadOnlyList<OrderDto>>(orders);
             return mappedOrder;
         }
+
+        public async Task<IReadOnlyList<DeliveryMethodDto>> GetDeliveryMethods()
+        {
+            var deliveryMethods = await _unitOfWork.GetRepository<DeliveryMethod,int>().GetAllAsync();
+            var dto = _mapper.Map<IReadOnlyList<DeliveryMethod>,IReadOnlyList<DeliveryMethodDto>>(deliveryMethods);
+            return dto;
+        }
     }
 }

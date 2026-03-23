@@ -1,6 +1,4 @@
-﻿using DomainLayer.Interfaces;
-using DomainLayer.Models.OrderModels;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ServiceAbstraction;
 using Shared.DataTransferObjects.OrderModelsDto;
@@ -43,9 +41,9 @@ namespace Presentation.Controllers
 
         // GET : api/Order/DeliveryMethods
         [HttpGet("DeliveryMethods")]
-        public async Task<ActionResult<IReadOnlyList<DeliveryMethod>>> GetDeliveryMethods()
+        public async Task<ActionResult<IReadOnlyList<DeliveryMethodDto>>> GetDeliveryMethods()
         {
-            var deliveryMethods = await _unitOfWork.GetRepository<DeliveryMethod,int>().GetAllAsync();
+            var deliveryMethods = await _serviceManager.orderService.GetDeliveryMethods();
             return Ok(deliveryMethods);
         }
     }
