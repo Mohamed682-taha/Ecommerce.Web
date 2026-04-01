@@ -6,7 +6,7 @@ using System.Security.Claims;
 
 namespace Presentation.Controllers
 {
-    public class OrderController(IServiceManager _serviceManager,IUnitOfWork _unitOfWork) : ApiBaseController
+    public class OrderController(IServiceManager _serviceManager) : ApiBaseController
     {
 
         // POST : api/Order
